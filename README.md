@@ -4,7 +4,7 @@ Paginile pot fi deschise direct în browser, fără instalare sau server.
 
 ## Structură
 
-- `index.html` și `form_rmn.html`: conținutul paginilor.
+- `index.html` și `rmn/index.html`: conținutul paginilor.
 - `assets/css/common.css`: culori și reguli de bază comune.
 - `assets/css/form-components.css`: stiluri reutilizabile pentru câmpuri, întrebări și tabele.
 - `assets/css/index.css` și `assets/css/form-rmn.css`: stiluri specifice paginilor.
