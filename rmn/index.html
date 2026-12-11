@@ -124,6 +124,7 @@
             <div class="field full"><div class="field-label"><label for="calitate">Calitatea <span class="req">*</span></label><span class="valid-mark">✓ Completat</span></div><select id="calitate" name="calitate" required><option value="">Selectați</option><option value="pacient">Pacient</option><option value="reprezentant">Reprezentant legal</option><option value="apartinator">Aparținător</option></select></div>
             <div class="field full" id="reprezentat-wrap" hidden><div class="field-label"><label for="reprezentat">Numele pacientului reprezentat <span class="req">*</span></label><span class="valid-mark">✓ Completat</span></div><input id="reprezentat" name="reprezentat" type="text" disabled></div>
           </div>
+          <div class="signature-block">
           <h3>Declarație <span class="req">*</span></h3>
           <label class="declaration"><input type="checkbox" name="declaratie" required><span>Declar că informațiile de mai sus sunt corecte și complete. Am citit și înțeles formularul, am avut posibilitatea să pun întrebări despre investigație și îmi mențin declarațiile privind acordul pentru efectuarea acesteia. <span class="valid-mark">✓ Confirmat</span></span></label>
           <h3>Semnătură <span class="req">*</span></h3>
@@ -131,6 +132,7 @@
             <div class="field-label"><span class="hint" id="signature-help">Semnați cu degetul sau cu un stylus în chenarul de mai jos.</span><span class="valid-mark">✓ Semnat</span></div>
             <div class="signature-pad"><canvas id="signature" width="1000" height="250" aria-label="Zona de semnătură" aria-describedby="signature-help"></canvas><span class="signature-placeholder" aria-hidden="true">Semnați aici</span></div>
             <div class="signature-actions"><span class="small">Semnătura persoanei care a completat formularul</span><button class="text-button" type="button" id="clear-signature">Șterge semnătura</button></div>
+          </div>
           </div>
           </div>
         </section>
