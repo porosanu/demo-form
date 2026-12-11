@@ -44,7 +44,7 @@
             <div class="field"><div class="field-label"><label for="telefon">Telefon</label><span class="valid-mark">✓ Completat</span></div><input id="telefon" name="telefon" type="tel" placeholder="Indisponibil" disabled></div>
             <div class="field"><div class="field-label"><label for="email">E-mail</label><span class="valid-mark">✓ Completat</span></div><input id="email" name="email" type="email" placeholder="Indisponibil" disabled></div>
             <div class="field full"><div class="field-label"><label for="adresa">Adresă</label><span class="valid-mark">✓ Completat</span></div><input id="adresa" name="adresa" type="text" placeholder="Indisponibil" disabled></div>
-            <div class="field full"><div class="field-label"><label for="investigatie">Tip investigație IRM / segment examinat</label><span class="valid-mark">✓ Completat</span></div><input id="investigatie" name="investigatie" type="text" placeholder="Indisponibil" disabled></div>
+            <div class="field full"><div class="field-label"><span id="investigatie-label">Examinări IRM programate</span></div><ul id="investigatie" class="his-examinations" aria-labelledby="investigatie-label"></ul></div>
             <div class="field full"><div class="field-label"><label for="medic">Medic trimițător</label><span class="valid-mark">✓ Completat</span></div><input id="medic" name="medic" type="text" placeholder="Indisponibil" disabled></div>
           </div>
           <p class="status" id="his-status" role="status" aria-live="polite"></p>
@@ -55,6 +55,7 @@
             <div class="field"><div class="field-label"><label for="greutate">Greutate (kg)</label><span class="valid-mark">✓ Completat</span></div><input id="greutate" name="greutate" type="number" min="1" max="500" inputmode="decimal" step="any"></div>
             <div class="field"><div class="field-label"><label for="data">Data completării <span class="req">*</span></label><span class="valid-mark">✓ Completat</span></div><input id="data" name="data" type="date" required></div>
             <div class="field full"><div class="field-label"><label for="motive">Motivele examinării / simptome principale</label><span class="valid-mark">✓ Completat</span></div><textarea id="motive" name="motive"></textarea></div>
+            <div class="field full"><label class="choice"><input type="checkbox" id="nu-substanta-contrast" name="nu-substanta-contrast" data-contrast-questions="alergii-medicamente alergii-respiratorii boli" data-contrast-containers="contrast-agreement-content" data-contrast-consent="acord-iv"> Nu se va administra substanță de contrast la prezentarea actuală</label></div>
           </div>
           <div class="section-footer"><span class="status section-status" role="status" aria-live="polite"></span><button class="primary section-validate" type="button" aria-label="Validează datele pacientului">Complet</button></div>
           </div>
@@ -66,7 +67,7 @@
           <div id="medical-questions"></div>
           <div id="female-section" hidden>
             <h3>Informații pentru paciente</h3>
-            <div class="field"><div class="field-label"><label for="menstruatie">Data ultimei menstruații</label><span class="valid-mark">✓ Completat</span></div><input id="menstruatie" name="menstruatie" type="date"></div>
+            <div class="field menstruation-field"><div class="field-label"><label for="menstruatie">Data ultimei menstruații</label><span class="valid-mark">✓ Completat</span></div><input id="menstruatie" name="menstruatie" type="date"></div>
             <div id="female-questions"></div>
           </div>
           <div class="section-footer"><span class="status section-status" role="status" aria-live="polite"></span><button class="primary section-validate" type="button" aria-label="Validează istoricul medical">Complet</button></div>
@@ -87,8 +88,9 @@
         <section class="card" id="acord">
           <div class="section-heading section-heading-actions"><span class="number">04</span><div class="heading-text"><h2>Acord și semnătură</h2><p>Citiți cu atenție și selectați opțiunile care reflectă decizia dumneavoastră.</p><span class="section-complete">✓ Complet</span></div></div>
           <div class="section-content" id="acord-content">
-          <details class="notice contrast-notice" id="contrast-info" open>
-            <summary>Informații despre substanța de contrast</summary>
+          <div id="contrast-agreement-content">
+          <section class="notice contrast-notice" id="contrast-info" aria-labelledby="contrast-info-title">
+            <h3 id="contrast-info-title">Informații despre substanța de contrast</h3>
             <div class="contrast-content">
               <p>Examinarea prin rezonanță magnetică (IRM) este o metodă de investigație imagistică ce utilizează câmpuri magnetice și unde de radiofrecvență pentru obținerea imaginilor structurilor interne ale organismului, fără utilizarea radiațiilor ionizante.</p>
               <p>În anumite situații, pentru creșterea acurateței diagnostice și pentru caracterizarea mai bună a unor structuri anatomice sau leziuni, este necesară administrarea intravenoasă a unei substanțe de contrast pe bază de gadoliniu (agent de contrast extracelular).</p>
@@ -114,9 +116,9 @@
               <p>Comunicați personalului medical orice simptom neobișnuit apărut în timpul injectării, în special durere sau umflare la locul administrării, senzație de mâncărime, erupții cutanate, dificultăți de respirație, amețeli sau stare de rău.</p>
               <p>După administrare, puteți reveni, de regulă, la activitățile obișnuite, conform indicațiilor personalului medical.</p>
               <p>În cazul apariției unor manifestări neobișnuite după părăsirea unității medicale, în special erupții cutanate, umflături sau dificultăți respiratorii, trebuie să solicitați evaluare medicală. În cazul dificultăților respiratorii sau al altor manifestări severe, este necesară solicitarea imediată a asistenței medicale de urgență.</p>
-              <button class="primary understood-button" id="contrast-understood" type="button">Am înțeles</button>
             </div>
-          </details>
+          </section>
+          </div>
           <div id="consent-questions"></div>
           <h3>Persoana care completează</h3>
           <div class="grid">
@@ -141,6 +143,25 @@
       </form>
     </main>
   </div>
+  <script id="pacient-data" type="application/json">
+  {
+    "nume": "Ionescu",
+    "prenume": "Elena",
+    "nastere": "1991-03-22",
+    "sex": "F",
+    "cnp": "2910322123456",
+    "telefon": "0733 654 321",
+    "email": "elena.ionescu@example.com",
+    "adresa": "Str. Lalelelor nr. 8, Cluj-Napoca",
+    "medic": "Dr. Victor Popa",
+    "examinari": [
+      "IRM creier natural și cu gadoliniu",
+      "IRM coloana cervicală",
+      "IRM genunchi drept",
+      "IRM abdominală superioră"
+    ]
+  }
+  </script>
   <script src="../assets/js/form-components.js"></script>
   <script src="../assets/js/form-behavior.js"></script>
   <script src="../assets/js/form-rmn.js"></script>

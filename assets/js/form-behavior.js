@@ -2,11 +2,35 @@
     const {detailField, prepareField} = window.FormComponents;
     function init() {
     const form = document.getElementById('form');
-    const contrastInfo = document.getElementById('contrast-info');
-    document.getElementById('contrast-understood').addEventListener('click', () => {
-      contrastInfo.open = false;
-      contrastInfo.querySelector('summary').focus();
-    });
+    const patientDataElement = document.getElementById('pacient-data');
+    if (patientDataElement) {
+      const patientData = JSON.parse(patientDataElement.textContent);
+      ['nume','prenume','nastere','sex','cnp','telefon','email','adresa','medic'].forEach(name => {
+        const input = form.elements[name];
+        if (input && patientData[name] !== undefined) input.value = patientData[name];
+      });
+      const birthDate = patientData.nastere ? new Date(patientData.nastere + 'T00:00:00') : null;
+      if (birthDate && !Number.isNaN(birthDate.getTime())) {
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const birthdayPassed = today.getMonth() > birthDate.getMonth() ||
+          (today.getMonth() === birthDate.getMonth() && today.getDate() >= birthDate.getDate());
+        if (!birthdayPassed) age--;
+        if (form.elements.varsta) form.elements.varsta.value = String(Math.max(0, age));
+      }
+      if (form.elements.semnatar) {
+        form.elements.semnatar.value = [patientData.nume, patientData.prenume].filter(Boolean).join(' ');
+      }
+      const investigations = document.getElementById('investigatie');
+      if (investigations) {
+        investigations.innerHTML = '';
+        (patientData.examinari || []).slice(0, 5).forEach(examination => {
+          const item = document.createElement('li');
+          item.textContent = examination;
+          investigations.appendChild(item);
+        });
+      }
+    }
     const sections = [...form.querySelectorAll('section.card')];
     const attemptedSections = new Set();
     function setSectionCollapsed(section, collapsed) {
@@ -72,9 +96,9 @@
         const id = `${type}-rand-${++entryId}`;
         const row = document.createElement('tr');
         if (type === 'operatii') {
-          row.innerHTML = `<td data-label="Data intervenției">${detailField(id+'-data','Data intervenției',false,'date')}</td><td data-label="Tipul intervenției">${detailField(id+'-tip','Tipul intervenției')}</td>`;
+          row.innerHTML = `<td data-label="Data intervenției">${detailField(id+'-data','Data intervenției')}</td><td data-label="Tipul intervenției">${detailField(id+'-tip','Tipul intervenției')}</td>`;
         } else {
-          row.innerHTML = `<td data-label="Tip investigație"><div class="field"><div class="field-label"><label for="${id}-tip">Tip investigație</label><span class="valid-mark">✓ Completat</span></div><select id="${id}-tip" name="${id}-tip"><option value="">Selectați</option><option>RMN</option><option>CT</option><option>Radiologie</option><option>Ecografie</option><option>Medicină nucleară</option></select></div></td><td data-label="Segment examinat">${detailField(id+'-segment','Segment examinat')}</td><td data-label="Data">${detailField(id+'-data','Data',false,'date')}</td><td data-label="În acest centru"><label class="center-choice"><input type="checkbox" name="${id}-centru"> În acest centru</label><span class="print-check">Nu</span></td>`;
+          row.innerHTML = `<td data-label="Tip investigație"><div class="field"><div class="field-label"><label for="${id}-tip">Tip investigație</label><span class="valid-mark">✓ Completat</span></div><select id="${id}-tip" name="${id}-tip"><option value="">Selectați</option><option>RMN</option><option>CT</option><option>Radiologie</option><option>Ecografie</option><option>Medicină nucleară</option></select></div></td><td data-label="Segment examinat">${detailField(id+'-segment','Segment examinat')}</td><td data-label="Data">${detailField(id+'-data','Data')}</td><td data-label="În acest centru"><label class="center-choice"><input type="checkbox" name="${id}-centru"> În acest centru</label><span class="print-check">Nu</span></td>`;
         }
         row.insertAdjacentHTML('beforeend',`<td class="entry-actions"><button type="button" class="table-button remove-entry" aria-label="Șterge ${type === 'operatii' ? 'intervenția' : 'investigația'}">✕</button></td>`);
         row.querySelectorAll('.field').forEach(prepareField);
@@ -150,8 +174,62 @@
 
     function updateVisibility() {
       const femaleSection = document.getElementById('female-section');
-      const showFemale = document.getElementById('sex').value !== 'M';
+      const sex = document.getElementById('sex').value;
+      const age = document.getElementById('varsta').value.trim();
+      const ageValue = age === '' ? NaN : Number(age);
+      const knownSex = sex === 'M' || sex === 'F';
+      const knownAge = Number.isFinite(ageValue) && ageValue >= 0;
+      const showFemale = !knownSex || !knownAge || (sex === 'F' && ageValue <= 50);
       if (femaleSection) femaleSection.hidden = !showFemale;
+      const noContrastCheckbox = document.getElementById('nu-substanta-contrast');
+      const noContrast = noContrastCheckbox ? noContrastCheckbox.checked : false;
+      if (noContrastCheckbox) {
+        const hideQuestions = noContrastCheckbox.dataset.contrastQuestions ? noContrastCheckbox.dataset.contrastQuestions.split(/\s+/) : [];
+        const hideContainers = noContrastCheckbox.dataset.contrastContainers ? noContrastCheckbox.dataset.contrastContainers.split(/\s+/) : [];
+        const hideConsent = noContrastCheckbox.dataset.contrastConsent ? noContrastCheckbox.dataset.contrastConsent.split(/\s+/) : [];
+        const hideInfo = noContrastCheckbox.dataset.contrastInfo ? noContrastCheckbox.dataset.contrastInfo.split(/\s+/) : [];
+
+        [...hideQuestions, ...hideConsent].forEach(name => {
+          const radio = [...form.querySelectorAll('input[type=radio]')].find(input => input.name === name);
+          if (!radio) return;
+          const question = radio.closest('[data-question]');
+          question.hidden = noContrast;
+          question.querySelectorAll('input, select, textarea').forEach(input => {
+            if (noContrast && (input.type === 'checkbox' || input.type === 'radio')) input.checked = false;
+            input.disabled = noContrast;
+            if (noContrast && input.value !== undefined && input.type !== 'radio') input.value = '';
+          });
+        });
+
+        hideContainers.concat(hideInfo).forEach(id => {
+          const container = document.getElementById(id);
+          if (!container) return;
+          container.hidden = noContrast;
+          container.querySelectorAll('input, select, textarea, button').forEach(input => {
+            input.disabled = noContrast;
+            if (noContrast) {
+              if (input.type === 'checkbox' || input.type === 'radio') input.checked = false;
+              else if (input.tagName !== 'BUTTON' && input.value !== undefined) input.value = '';
+            }
+          });
+        });
+
+        const contrastInfo = document.getElementById('contrast-info');
+        if (contrastInfo) {
+          contrastInfo.hidden = noContrast;
+          contrastInfo.querySelectorAll('input, select, textarea, button').forEach(input => {
+            input.disabled = noContrast;
+          });
+        }
+
+        if (!noContrast) {
+          [...hideQuestions, ...hideConsent].forEach(name => {
+            [...form.querySelectorAll('input[type=radio]')].forEach(input => {
+              if (input.name === name) input.disabled = false;
+            });
+          });
+        }
+      }
       document.querySelectorAll('[data-question]').forEach(question => {
         const detail = question.querySelector('.details');
         if (!detail) return;

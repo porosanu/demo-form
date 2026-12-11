@@ -44,7 +44,7 @@
             <div class="field"><div class="field-label"><label for="telefon">Telefon</label><span class="valid-mark">✓ Completat</span></div><input id="telefon" name="telefon" type="tel" placeholder="Indisponibil" disabled></div>
             <div class="field"><div class="field-label"><label for="email">E-mail</label><span class="valid-mark">✓ Completat</span></div><input id="email" name="email" type="email" placeholder="Indisponibil" disabled></div>
             <div class="field full"><div class="field-label"><label for="adresa">Adresă</label><span class="valid-mark">✓ Completat</span></div><input id="adresa" name="adresa" type="text" placeholder="Indisponibil" disabled></div>
-            <div class="field full"><div class="field-label"><label for="investigatie">Tip investigație CT / segment examinat</label><span class="valid-mark">✓ Completat</span></div><input id="investigatie" name="investigatie" type="text" placeholder="Indisponibil" disabled></div>
+            <div class="field full"><div class="field-label"><span id="investigatie-label">Examinări CT programate</span></div><ul id="investigatie" class="his-examinations" aria-labelledby="investigatie-label"></ul></div>
             <div class="field full"><div class="field-label"><label for="medic">Medic trimițător</label><span class="valid-mark">✓ Completat</span></div><input id="medic" name="medic" type="text" placeholder="Indisponibil" disabled></div>
           </div>
           <p class="status" id="his-status" role="status" aria-live="polite"></p>
@@ -55,6 +55,7 @@
             <div class="field"><div class="field-label"><label for="greutate">Greutate (kg)</label><span class="valid-mark">✓ Completat</span></div><input id="greutate" name="greutate" type="number" min="1" max="500" inputmode="decimal" step="any"></div>
             <div class="field"><div class="field-label"><label for="data">Data completării <span class="req">*</span></label><span class="valid-mark">✓ Completat</span></div><input id="data" name="data" type="date" required></div>
             <div class="field full"><div class="field-label"><label for="motive">Motivele examinării / simptome principale</label><span class="valid-mark">✓ Completat</span></div><textarea id="motive" name="motive"></textarea></div>
+            <div class="field full"><label class="choice"><input type="checkbox" id="nu-substanta-contrast" name="nu-substanta-contrast" data-contrast-questions="alergii" data-contrast-containers="contrast-related-content contrast-agreement-content" data-contrast-consent="acord-iv acord-oral" data-contrast-info="contrast-consent-info"> Nu se va administra substanță de contrast la prezentarea actuală</label></div>
           </div>
           <div class="section-footer"><span class="status section-status" role="status" aria-live="polite"></span><button class="primary section-validate" type="button" aria-label="Validează datele pacientului">Complet</button></div>
           </div>
@@ -69,7 +70,7 @@
           <div id="female-section" hidden>
             <h3>Informații pentru paciente</h3>
             <div class="notice warning">Sarcina reprezintă o contraindicație pentru investigație, cu excepția cazurilor justificate.</div>
-            <div class="field"><div class="field-label"><label for="menstruatie">Data ultimei menstruații</label><span class="valid-mark">✓ Completat</span></div><input id="menstruatie" name="menstruatie" type="date"></div>
+            <div class="field menstruation-field"><div class="field-label"><label for="menstruatie">Data ultimei menstruații</label><span class="valid-mark">✓ Completat</span></div><input id="menstruatie" name="menstruatie" type="date"></div>
             <div id="female-questions"></div>
           </div>
           <div class="section-footer"><span class="status section-status" role="status" aria-live="polite"></span><button class="primary section-validate" type="button" aria-label="Validează istoricul medical">Complet</button></div>
@@ -77,13 +78,17 @@
         </section>
 
         <section class="card" id="contraindicatii">
-          <div class="section-heading section-heading-actions"><span class="number">03</span><div class="heading-text"><h2>Contraindicații</h2><p>Bifați situațiile care vi se aplică și răspundeți la întrebare.</p><span class="section-complete">✓ Complet</span></div><button class="table-button" type="button" data-none-target="contraindicatii-content" data-none-clear-checks aria-controls="contraindicatii-content">Niciuna de mai jos</button><button class="section-toggle" type="button" aria-expanded="true" aria-controls="contraindicatii-content">Restrânge</button></div>
+          <div class="section-heading section-heading-actions"><span class="number">03</span><div class="heading-text"><h2>Contraindicații</h2><p>Selectați un răspuns pentru fiecare întrebare obligatorie.</p><span class="section-complete">✓ Complet</span></div><button class="table-button" type="button" data-none-target="contraindication-questions" aria-controls="contraindication-questions">Niciuna de mai jos</button><button class="section-toggle" type="button" aria-expanded="true" aria-controls="contraindicatii-content">Restrânge</button></div>
           <div class="section-content" id="contraindicatii-content">
+          <div id="contraindication-questions">
           <h3>Contraindicații pentru investigație</h3>
-          <div class="grid" id="examination-contraindications"></div>
+          <div id="examination-contraindications"></div>
+          <div id="contrast-related-content">
           <h3>Contraindicații pentru administrarea intravenoasă a substanței de contrast iodate</h3>
-          <div class="grid" id="contrast-contraindications"></div>
-          <div id="allergy-question"></div>
+          <div id="contrast-contraindications"></div>
+          </div>
+          </div>
+          <div id="additional-question"></div>
           <div class="section-footer"><span class="status section-status" role="status" aria-live="polite"></span><button class="primary section-validate" type="button" aria-label="Validează contraindicațiile">Complet</button></div>
           </div>
         </section>
@@ -91,8 +96,9 @@
         <section class="card" id="acord">
           <div class="section-heading section-heading-actions"><span class="number">04</span><div class="heading-text"><h2>Acord și semnătură</h2><p>Citiți cu atenție și selectați opțiunile care reflectă decizia dumneavoastră.</p><span class="section-complete">✓ Complet</span></div></div>
           <div class="section-content" id="acord-content">
-          <details class="notice contrast-notice" id="contrast-info" open>
-            <summary>Informații despre substanța de contrast iodată</summary>
+          <div id="contrast-agreement-content">
+          <section class="notice contrast-notice" id="contrast-info" aria-labelledby="contrast-info-title">
+            <h3 id="contrast-info-title">Informații despre substanța de contrast iodată</h3>
             <div class="contrast-content">
               <p>Refuzul administrării intravenoase a substanței de contrast iodate poate face imposibilă stabilirea diagnosticului sau poate conduce la un diagnostic incomplet.</p>
               <h3>Reacții adverse generale</h3>
@@ -103,11 +109,9 @@
               <h3>Reacții specifice administrării intravasculare</h3>
               <p>Pot apărea durere distală, senzație de căldură, tuse, simptome respiratorii grave (inclusiv dificultăți de respirație, bronhospasm, laringospasm și edem pulmonar non-cardiogen), tireotoxicoză și reacții la locul injectării.</p>
               <p>Comunicați personalului medical orice simptom apărut în timpul sau după administrare.</p>
-              <button class="primary understood-button" id="contrast-understood" type="button">Am înțeles</button>
             </div>
-          </details>
-          <div id="additional-question"></div>
-          <p>Pentru efectuarea investigației și administrarea substanței de contrast, dacă este cazul, este necesar să semnați chestionarul. Dacă nu sunteți de acord cu investigația recomandată, indicați refuzul mai jos.</p>
+          </section>
+          </div>
           <div id="consent-questions"></div>
           <h3>Persoana care completează</h3>
           <div class="grid">
@@ -132,6 +136,24 @@
       </form>
     </main>
   </div>
+  <script id="pacient-data" type="application/json">
+  {
+    "nume": "Popescu",
+    "prenume": "Andrei",
+    "nastere": "1984-06-17",
+    "sex": "M",
+    "cnp": "1840617123456",
+    "telefon": "0722 123 456",
+    "email": "andrei.popescu@example.com",
+    "adresa": "Str. Florilor nr. 12, București",
+    "medic": "Dr. Maria Ionescu",
+    "examinari": [
+      "CT craniu nativ și cu substanță de contrast",
+      "CT torace cu contrast",
+      "CT abdomen și pelvis cu contrast"
+    ]
+  }
+  </script>
   <script src="../assets/js/form-components.js"></script>
   <script src="../assets/js/form-behavior.js"></script>
   <script src="../assets/js/form-ct.js"></script>
