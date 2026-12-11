@@ -1,11 +1,20 @@
 (() => {
+    const femaleQuestions = [
+      ['postmenopauza','Sunteți în postmenopauză?','optional'],
+      ['sarcina','Sunteți gravidă sau aveți întârzieri ale ciclului menstrual?','optional'],
+      ['hormonal','Primiți tratament contraceptiv sau alte tratamente hormonale?','optional'],
+      ['fertilitate','Faceți vreun tratament pentru fertilitate?','optional'],
+      ['alaptare','Alăptați?','optional']
+    ];
     const detailField = (id, label, required = false, type = 'text') => `<div class="field"><div class="field-label"><label for="${id}">${label}${required ? ' <span class="req">*</span>' : ''}</label><span class="valid-mark">✓ Completat</span></div><input id="${id}" name="${id}" type="${type}" ${required ? 'required' : ''} disabled></div>`;
     function entryTable(id, headings, addLabel) {
       return `<div class="table-scroll"><table class="entry-table" data-table="${id}"><thead><tr>${headings.map(heading => `<th scope="col">${heading}</th>`).join('')}<th scope="col" class="entry-actions"><span class="small">Acțiuni</span></th></tr></thead><tbody><tr class="empty-row"><td class="entry-empty" colspan="${headings.length + 1}">Nu există înregistrări adăugate.</td></tr></tbody></table></div><button class="table-button add-entry" type="button" data-add="${id}">+ ${addLabel}</button>`;
     }
     function question([id, title, detail], required = true) {
       let inner = '';
-      if (detail === 'operations') {
+      if (Array.isArray(detail)) {
+        inner = `<div class="grid">${detail.map(([suffix, label, type]) => detailField(id+'-'+suffix, label, false, type)).join('')}</div>`;
+      } else if (detail === 'operations') {
         inner = entryTable(id,['Data intervenției','Tipul intervenției'],'Adaugă intervenție');
       } else if (detail === 'imaging') {
         inner = entryTable(id,['Tip investigație','Segment examinat','Data','În acest centru'],'Adaugă investigație');
@@ -20,5 +29,5 @@
       value.setAttribute('aria-hidden','true');
       field.appendChild(value);
     }
-    window.FormComponents = {detailField, question, prepareField};
+    window.FormComponents = {detailField, question, prepareField, femaleQuestions};
 })();

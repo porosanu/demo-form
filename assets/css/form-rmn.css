@@ -58,6 +58,8 @@
     .device-list .choice{min-width:75px;min-height:44px;padding:7px 12px}
     .device-list .details{grid-column:1/-1;margin-top:0}
     .device-list .question-top{align-items:center}
+    #contraindicatii .grid > .choice{justify-content:flex-start;text-align:left}
+    #contraindicatii .grid > .choice input{flex-shrink:0}
     .declaration{display:flex;align-items:flex-start;gap:12px;padding:16px;background:#effaff;border-radius:10px}
     .declaration.invalid{outline:2px solid #d5827e}
     .declaration input{width:22px;height:22px;flex:none;accent-color:var(--primary)}
