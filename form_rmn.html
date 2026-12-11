@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chestionar și acord pentru examinarea IRM</title>
+  <link rel="stylesheet" href="assets/css/common.css">
+  <link rel="stylesheet" href="assets/css/form-components.css">
+  <link rel="stylesheet" href="assets/css/form-rmn.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="back-link" href="index.html" aria-label="Înapoi la lista formularelor">← Înapoi</a>
+    <img class="masthead-logo" src="logo.png" alt="Logo imagistică medicală IRM">
+  </header>
+  <div class="hero">
+    <h1>Chestionar și acord IRM</h1>
+    <p>Vă rugăm să completați cu atenție informațiile de mai jos înainte de examinare. Dacă nu cunoașteți un răspuns, cereți ajutor personalului medical.</p>
+  </div>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Progresul și cuprinsul formularului">
+      <div class="progress-card">
+        <div class="progress-top"><span>Progres</span><span id="progress-value">0%</span></div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+        <div class="small" id="progress-text">Câmpuri obligatorii completate</div>
+      </div>
+      <nav class="nav-card" aria-label="Secțiunile formularului">
+        <div class="nav-title">Cuprins</div>
+        <a href="#date">01 &nbsp; Date pacient</a><a href="#istoric">02 &nbsp; Istoric medical</a><a href="#dispozitive">03 &nbsp; Implanturi și siguranță</a><a href="#acord">04 &nbsp; Acord și semnătură</a>
+      </nav>
+    </aside>
+    <main>
+      <form id="form" novalidate>
+        <section class="card" id="date">
+          <div class="section-heading section-heading-actions"><span class="number">01</span><div class="heading-text"><h2>Datele pacientului</h2><p>Informații despre dumneavoastră și examinare.</p><span class="section-complete">✓ Complet</span></div><button class="section-toggle" type="button" aria-expanded="true" aria-controls="date-content">Restrânge</button></div>
+          <div class="section-content" id="date-content">
+          <div class="grid" id="his-fields">
+            <div class="field"><div class="field-label"><label for="nume">Nume</label><span class="valid-mark">✓ Completat</span></div><input id="nume" name="nume" type="text" placeholder="Indisponibil" disabled></div>
+            <div class="field"><div class="field-label"><label for="prenume">Prenume</label><span class="valid-mark">✓ Completat</span></div><input id="prenume" name="prenume" type="text" placeholder="Indisponibil" disabled></div>
+            <div class="field"><div class="field-label"><label for="nastere">Data nașterii</label><span class="valid-mark">✓ Completat</span></div><input id="nastere" name="nastere" type="date" disabled></div>
+            <div class="field"><div class="field-label"><label for="sex">Sex</label><span class="valid-mark">✓ Completat</span></div><select id="sex" name="sex"><option value="">Indisponibil</option><option value="M">Masculin</option><option value="F">Feminin</option></select></div>
+            <div class="field"><div class="field-label"><label for="cnp">CNP</label><span class="valid-mark">✓ Completat</span></div><input id="cnp" name="cnp" type="text" pattern="[0-9]{13}" maxlength="13" placeholder="Indisponibil" disabled></div>
+            <div class="field"><div class="field-label"><label for="varsta">Vârstă</label><span class="valid-mark">✓ Completat</span></div><input id="varsta" name="varsta" type="number" min="0" max="130" placeholder="Indisponibil" disabled></div>
+            <div class="field"><div class="field-label"><label for="telefon">Telefon</label><span class="valid-mark">✓ Completat</span></div><input id="telefon" name="telefon" type="tel" placeholder="Indisponibil" disabled></div>
+            <div class="field"><div class="field-label"><label for="email">E-mail</label><span class="valid-mark">✓ Completat</span></div><input id="email" name="email" type="email" placeholder="Indisponibil" disabled></div>
+            <div class="field full"><div class="field-label"><label for="adresa">Adresă</label><span class="valid-mark">✓ Completat</span></div><input id="adresa" name="adresa" type="text" placeholder="Indisponibil" disabled></div>
+            <div class="field full"><div class="field-label"><label for="investigatie">Tip investigație IRM / segment examinat</label><span class="valid-mark">✓ Completat</span></div><input id="investigatie" name="investigatie" type="text" placeholder="Indisponibil" disabled></div>
+            <div class="field full"><div class="field-label"><label for="medic">Medic trimițător</label><span class="valid-mark">✓ Completat</span></div><input id="medic" name="medic" type="text" placeholder="Indisponibil" disabled></div>
+          </div>
+          <p class="status" id="his-status" role="status" aria-live="polite"></p>
+          <h3>Date completate de pacient</h3>
+          <div class="notice"><strong>Bine de știut:</strong> câmpurile marcate cu <span class="req">*</span> sunt obligatorii. O bifă verde apare după completarea validă.</div>
+          <div class="grid">
+            <div class="field"><div class="field-label"><label for="inaltime">Înălțime (cm)</label><span class="valid-mark">✓ Completat</span></div><input id="inaltime" name="inaltime" type="number" min="1" max="300" inputmode="decimal" step="any"></div>
+            <div class="field"><div class="field-label"><label for="greutate">Greutate (kg)</label><span class="valid-mark">✓ Completat</span></div><input id="greutate" name="greutate" type="number" min="1" max="500" inputmode="decimal" step="any"></div>
+            <div class="field"><div class="field-label"><label for="data">Data completării <span class="req">*</span></label><span class="valid-mark">✓ Completat</span></div><input id="data" name="data" type="date" required></div>
+            <div class="field full"><div class="field-label"><label for="motive">Motivele examinării / simptome principale</label><span class="valid-mark">✓ Completat</span></div><textarea id="motive" name="motive"></textarea></div>
+          </div>
+          <div class="section-footer"><span class="status section-status" role="status" aria-live="polite"></span><button class="primary section-validate" type="button" aria-label="Validează datele pacientului">Complet</button></div>
+          </div>
+        </section>
+
+        <section class="card" id="istoric">
+          <div class="section-heading section-heading-actions"><span class="number">02</span><div class="heading-text"><h2>Istoric medical</h2><p>Selectați un răspuns pentru fiecare întrebare obligatorie.</p><span class="section-complete">✓ Complet</span></div><button class="table-button" id="medical-none" type="button" aria-controls="medical-questions female-questions">Niciuna de mai jos</button><button class="section-toggle" type="button" aria-expanded="true" aria-controls="istoric-content">Restrânge</button></div>
+          <div class="section-content" id="istoric-content">
+          <div id="medical-questions"></div>
+          <div id="female-section" hidden>
+            <h3>Informații pentru paciente</h3>
+            <div class="field"><div class="field-label"><label for="menstruatie">Data ultimei menstruații</label><span class="valid-mark">✓ Completat</span></div><input id="menstruatie" name="menstruatie" type="date"></div>
+            <div id="female-questions"></div>
+          </div>
+          <div class="section-footer"><span class="status section-status" role="status" aria-live="polite"></span><button class="primary section-validate" type="button" aria-label="Validează istoricul medical">Complet</button></div>
+          </div>
+        </section>
+
+        <section class="card" id="dispozitive">
+          <div class="section-heading section-heading-actions"><span class="number">03</span><div class="heading-text"><h2>Implanturi și siguranță</h2><p>Indicați dacă aveți sau ați avut oricare dintre următoarele.</p><span class="section-complete">✓ Complet</span></div><button class="table-button" id="devices-none" type="button" aria-controls="device-questions">Niciuna de mai jos</button><button class="section-toggle" type="button" aria-expanded="true" aria-controls="dispozitive-content">Restrânge</button></div>
+          <div class="section-content" id="dispozitive-content">
+          <div class="notice warning"><strong>Important:</strong> magnetul este permanent în funcțiune. Nu intrați în sala IRM înainte ca personalul medical să verifice dispozitivele și implanturile dumneavoastră. Aparatele auditive trebuie îndepărtate înainte de intrare.</div>
+          <div id="device-questions" class="device-list"></div>
+          <div class="notice warning"><strong>Înainte de intrarea în sala IRM</strong><br>Îndepărtați obiectele metalice, inclusiv protezele sau aparatele dentare mobile, cheile, telefonul, ochelarii, agrafele, bijuteriile, ceasul, monedele și cardurile. Consultați tehnicianul, fizicianul sau radiologul înainte de a intra. În timpul examinării, purtați căștile oferite de personal pentru protecție împotriva zgomotului.</div>
+          <div id="additional-question"></div>
+          <div class="section-footer"><span class="status section-status" role="status" aria-live="polite"></span><button class="primary section-validate" type="button" aria-label="Validează implanturi și siguranță">Complet</button></div>
+          </div>
+        </section>
+
+        <section class="card" id="acord">
+          <div class="section-heading section-heading-actions"><span class="number">04</span><div class="heading-text"><h2>Acord și semnătură</h2><p>Citiți cu atenție și selectați opțiunile care reflectă decizia dumneavoastră.</p><span class="section-complete">✓ Complet</span></div></div>
+          <div class="section-content" id="acord-content">
+          <details class="notice contrast-notice" id="contrast-info" open>
+            <summary>Informații despre substanța de contrast</summary>
+            <div class="contrast-content">
+              <p>Examinarea prin rezonanță magnetică (IRM) este o metodă de investigație imagistică ce utilizează câmpuri magnetice și unde de radiofrecvență pentru obținerea imaginilor structurilor interne ale organismului, fără utilizarea radiațiilor ionizante.</p>
+              <p>În anumite situații, pentru creșterea acurateței diagnostice și pentru caracterizarea mai bună a unor structuri anatomice sau leziuni, este necesară administrarea intravenoasă a unei substanțe de contrast pe bază de gadoliniu (agent de contrast extracelular).</p>
+              <p>Substanța de contrast este administrată prin injectare într-o venă, de regulă la nivelul membrului superior, prin intermediul unei branule. După administrare, aceasta se distribuie în spațiul extracelular și este eliminată din organism în principal pe cale renală, prin urină.</p>
+              <p>Administrarea substanței de contrast permite evidențierea vascularizației țesuturilor, identificarea și caracterizarea unor leziuni, diferențierea anumitor modificări patologice și evaluarea extensiei acestora, contribuind la stabilirea unui diagnostic mai precis.</p>
+              <p>Necesitatea administrării, tipul și cantitatea substanței de contrast sunt stabilite de medicul radiolog, în funcție de indicația examinării și de particularitățile pacientului.</p>
+              <h3>Riscuri și posibile reacții adverse</h3>
+              <p>Substanțele de contrast pe bază de gadoliniu sunt, în general, bine tolerate. Cu toate acestea, administrarea lor poate fi însoțită de reacții adverse, care pot varia de la manifestări ușoare până la reacții severe, foarte rare.</p>
+              <p>Reacții adverse ușoare și tranzitorii:</p>
+              <ul>
+                <li>senzație de căldură sau disconfort la locul injectării;</li>
+                <li>greață, uneori vărsături;</li>
+                <li>cefalee, amețeli;</li>
+                <li>senzație de gust neobișnuit;</li>
+                <li>reacții cutanate ușoare, precum prurit sau erupții trecătoare.</li>
+              </ul>
+              <p>Reacții de hipersensibilitate:</p>
+              <p>Rareori pot apărea reacții de tip alergic, manifestate prin urticarie, prurit, înroșirea pielii, umflarea feței sau a buzelor și dificultăți respiratorii. În cazuri foarte rare, aceste reacții pot fi severe, cu scăderea tensiunii arteriale, afectarea respirației și reacție anafilactică, necesitând intervenție medicală de urgență.</p>
+              <p>Reacții la locul injectării:</p>
+              <p>În cazul în care substanța de contrast se extravazează în țesuturile din jurul venei, pot apărea durere, umflare și disconfort local. Rareori, extravazarea poate produce leziuni tisulare mai importante.</p>
+              <p>În cazul femeilor însărcinate, administrarea substanței de contrast pe bază de gadoliniu se evită, cu excepția situațiilor în care există o indicație medicală foarte bine justificată, iar beneficiul diagnostic estimat depășește riscurile potențiale.</p>
+              <p>În cazul femeilor care alăptează, întreruperea alăptării nu este necesară după administrarea agenților de contrast utilizați în mod curent.</p>
+              <p>Comunicați personalului medical orice simptom neobișnuit apărut în timpul injectării, în special durere sau umflare la locul administrării, senzație de mâncărime, erupții cutanate, dificultăți de respirație, amețeli sau stare de rău.</p>
+              <p>După administrare, puteți reveni, de regulă, la activitățile obișnuite, conform indicațiilor personalului medical.</p>
+              <p>În cazul apariției unor manifestări neobișnuite după părăsirea unității medicale, în special erupții cutanate, umflături sau dificultăți respiratorii, trebuie să solicitați evaluare medicală. În cazul dificultăților respiratorii sau al altor manifestări severe, este necesară solicitarea imediată a asistenței medicale de urgență.</p>
+              <button class="primary understood-button" id="contrast-understood" type="button">Am înțeles</button>
+            </div>
+          </details>
+          <div id="consent-questions"></div>
+          <h3>Persoana care completează</h3>
+          <div class="grid">
+            <div class="field full"><div class="field-label"><label for="semnatar">Numele și prenumele <span class="req">*</span></label><span class="valid-mark">✓ Completat</span></div><input id="semnatar" name="semnatar" type="text" required></div>
+            <div class="field full"><div class="field-label"><label for="calitate">Calitatea <span class="req">*</span></label><span class="valid-mark">✓ Completat</span></div><select id="calitate" name="calitate" required><option value="">Selectați</option><option value="pacient">Pacient</option><option value="reprezentant">Reprezentant legal</option><option value="apartinator">Aparținător</option></select></div>
+            <div class="field full" id="reprezentat-wrap" hidden><div class="field-label"><label for="reprezentat">Numele pacientului reprezentat <span class="req">*</span></label><span class="valid-mark">✓ Completat</span></div><input id="reprezentat" name="reprezentat" type="text" disabled></div>
+          </div>
+          <h3>Declarație <span class="req">*</span></h3>
+          <label class="declaration"><input type="checkbox" name="declaratie" required><span>Declar că informațiile de mai sus sunt corecte și complete. Am citit și înțeles formularul, am avut posibilitatea să pun întrebări despre investigație și îmi mențin declarațiile privind acordul pentru efectuarea acesteia. <span class="valid-mark">✓ Confirmat</span></span></label>
+          <h3>Semnătură <span class="req">*</span></h3>
+          <div class="signature-wrap" id="signature-wrap">
+            <div class="field-label"><span class="hint" id="signature-help">Semnați cu degetul sau cu un stylus în chenarul de mai jos.</span><span class="valid-mark">✓ Semnat</span></div>
+            <div class="signature-pad"><canvas id="signature" width="1000" height="250" aria-label="Zona de semnătură" aria-describedby="signature-help"></canvas><span class="signature-placeholder" aria-hidden="true">Semnați aici</span></div>
+            <div class="signature-actions"><span class="small">Semnătura persoanei care a completat formularul</span><button class="text-button" type="button" id="clear-signature">Șterge semnătura</button></div>
+          </div>
+          </div>
+        </section>
+        <div class="actions"><button class="primary" type="submit">Verifică și tipărește formularul</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
+        <p class="footer-note">Datele rămân în această pagină și nu sunt trimise automat. Tipăriți sau salvați ca PDF pentru a păstra formularul; închiderea ori reîncărcarea paginii șterge datele nesalvate.</p>
+      </form>
+    </main>
+  </div>
+  <script src="assets/js/form-components.js"></script>
+  <script src="assets/js/form-rmn.js"></script>
+</body>
+</html>

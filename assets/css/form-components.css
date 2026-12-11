@@ -1,0 +1,43 @@
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .full{grid-column:1/-1}
+    .field{min-width:0}
+    .field label,.field-title{display:block;font-weight:700;font-size:.91rem;margin:0 0 7px}
+    .req{color:var(--primary)}
+    input[type=text],input[type=tel],input[type=email],input[type=date],input[type=number],select,textarea{display:block;width:100%;min-height:50px;border:1.5px solid #cbd9d7;border-radius:10px;background:#fff;color:var(--ink);padding:11px 13px;outline:none}
+    textarea{min-height:92px;resize:vertical}
+    input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px #5a75f922}
+    .field.valid input,.field.valid select,.field.valid textarea{border-color:#65a990;background-color:#f8fdfb}
+    .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--red)}
+    .field-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+    .print-value{display:none}
+    .valid-mark{display:none;color:var(--green);font-size:.78rem;font-weight:700;white-space:nowrap}
+    .valid > .field-label .valid-mark,.question.valid > .question-top .valid-mark,.signature-wrap.valid .valid-mark,.declaration.valid .valid-mark{display:inline}
+    .hint{display:block;color:var(--muted);font-size:.78rem;margin-top:5px}
+    .question{border-top:1px solid #e8efed;padding:18px 0}
+    .question:first-child{border-top:0;padding-top:0}
+    .question-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+    .question-title{font-weight:700;font-size:.95rem;margin:0 0 10px}
+    .choices{display:flex;gap:10px;flex-wrap:wrap}
+    .choice{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-width:100px;min-height:46px;padding:9px 16px;border:1.5px solid #d1dfdc;border-radius:10px;font-weight:700;cursor:pointer;background:#fff}
+    .choice:has(input:checked){border-color:var(--primary);background:#eef0ff;color:var(--ink)}
+    .choice input{width:19px;height:19px;accent-color:var(--primary);margin:0}
+    .choice:has(input:focus-visible){outline:3px solid var(--secondary);outline-offset:2px}
+    .question.invalid .choices{outline:2px solid #d5827e;outline-offset:3px;border-radius:10px}
+    .details{margin-top:14px;padding:16px;background:#effaff;border-left:3px solid var(--secondary);border-radius:0 10px 10px 0}
+    .table-scroll{overflow-x:auto}
+    .entry-table{width:100%;border-collapse:collapse;font-size:.85rem}
+    .entry-table th,.entry-table td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid var(--line)}
+    .entry-table th{color:#52686e;font-size:.78rem}
+    .entry-table input[type=text],.entry-table input[type=date],.entry-table select{min-width:120px;min-height:44px;padding:8px}
+    .entry-table .field-label label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .entry-table .field-label{margin:0}
+    .entry-table .valid-mark{font-size:.7rem}
+    .entry-empty{color:var(--muted)}
+    .table-button{border:1.5px solid var(--secondary);border-radius:10px;background:#fff;color:var(--ink);font-weight:750;min-height:44px;padding:8px 14px;cursor:pointer}
+    .add-entry{margin-top:12px}
+    .remove-entry{min-width:44px;padding:8px;color:var(--red)}
+    .center-choice{display:flex;align-items:center;gap:7px;min-height:44px;white-space:nowrap}
+    .center-choice input{width:20px;height:20px;accent-color:var(--primary)}
+    .print-check{display:none}
+    [hidden]{display:none!important}
+    @media screen and (max-width:1000px){.entry-table,.entry-table tbody,.entry-table tr,.entry-table td{display:block}.entry-table thead{display:none}.entry-table tr{border-bottom:1px solid var(--line);padding:8px 0}.entry-table td{border:0;padding:5px 0}.entry-table td:not(.entry-empty):not(.entry-actions)::before{content:attr(data-label);display:block;font-weight:700;color:#52686e;margin-bottom:4px}.entry-table .entry-actions{text-align:right}.entry-table input[type=text],.entry-table input[type=date],.entry-table select{width:100%}}

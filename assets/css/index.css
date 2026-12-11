@@ -1,0 +1,12 @@
+    body{min-height:100vh}
+    main{width:min(100% - 32px,760px);margin:0 auto;padding:64px 0}
+    h1{margin:0;font-size:clamp(2rem,6vw,3rem);letter-spacing:-.04em}
+    header p{margin:8px 0 32px;color:var(--muted)}
+    h2{margin:0 0 14px;font-size:1.15rem}
+    ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+    li{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px #123c3510}
+    a{display:block;padding:18px 20px;color:#3447b5;text-decoration:none;font-weight:750}
+    a:hover{background:#effaff;border-radius:14px}
+    a:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:14px}
+    a span{display:block}
+    a span+span{margin-top:4px;color:var(--muted);font-size:.9rem;font-weight:400}
