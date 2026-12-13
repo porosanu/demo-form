@@ -158,8 +158,10 @@
       signed = false;
       refresh();
     });
-    function selectNoForVisibleQuestions(container) {
-      container.querySelectorAll('input[type=radio][value=nu]:not(:disabled)').forEach(input => { input.checked = true; });
+    function selectNoForVisibleQuestions(container, excludedName = '') {
+      container.querySelectorAll('input[type=radio][value=nu]:not(:disabled)').forEach(input => {
+        if (input.name !== excludedName) input.checked = true;
+      });
       refresh();
     }
     document.querySelectorAll('[data-none-target]').forEach(button => {
@@ -168,7 +170,7 @@
         if (button.hasAttribute('data-none-clear-checks')) {
           container.querySelectorAll('input[type=checkbox]:not(:disabled)').forEach(input => { input.checked = false; });
         }
-        selectNoForVisibleQuestions(container);
+        selectNoForVisibleQuestions(container, button.dataset.noneExclude || '');
       });
     });
 
@@ -181,6 +183,21 @@
       const knownAge = Number.isFinite(ageValue) && ageValue >= 0;
       const showFemale = !knownSex || !knownAge || (sex === 'F' && ageValue <= 50);
       if (femaleSection) femaleSection.hidden = !showFemale;
+      if (femaleSection) {
+        const menopauseAnswer = femaleSection.querySelector('input[name="postmenopauza"]:checked');
+        const postmenopausal = menopauseAnswer && menopauseAnswer.value === 'da';
+        const menopauseRelatedQuestions = ['sarcina','hormonal','fertilitate','alaptare'];
+        femaleSection.querySelectorAll('[data-question]').forEach(question => {
+          const radio = question.querySelector('input[type=radio]');
+          if (!radio || !menopauseRelatedQuestions.includes(radio.name)) return;
+          question.hidden = !!postmenopausal;
+          question.querySelectorAll('input, select, textarea').forEach(input => {
+            if (postmenopausal && (input.type === 'checkbox' || input.type === 'radio')) input.checked = false;
+            input.disabled = !!postmenopausal;
+            if (postmenopausal && input.type !== 'radio' && input.value !== undefined) input.value = '';
+          });
+        });
+      }
       const noContrastCheckbox = document.getElementById('nu-substanta-contrast');
       const noContrast = noContrastCheckbox ? noContrastCheckbox.checked : false;
       if (noContrastCheckbox) {
@@ -234,13 +251,14 @@
         const detail = question.querySelector('.details');
         if (!detail) return;
         const selected = question.querySelector('input[type=radio]:checked');
-        const show = selected && selected.value === 'da' && !question.closest('[hidden]');
+        const showOn = detail.dataset.showOn || 'da';
+        const show = selected && selected.value === showOn && !question.closest('[hidden]');
         detail.hidden = !show;
         detail.querySelectorAll('input, select, textarea').forEach(input => { input.disabled = !show; });
       });
       if (femaleSection) {
         femaleSection.querySelectorAll('input').forEach(input => {
-          input.disabled = !showFemale || !!input.closest('.details[hidden]');
+          input.disabled = !showFemale || !!input.closest('.details[hidden]') || !!input.closest('[data-question][hidden]');
         });
       }
       const represented = document.getElementById('reprezentat-wrap');

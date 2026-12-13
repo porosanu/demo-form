@@ -62,7 +62,7 @@
         </section>
 
         <section class="card" id="istoric">
-          <div class="section-heading section-heading-actions"><span class="number">02</span><div class="heading-text"><h2>Istoric medical</h2><p>Selectați un răspuns pentru fiecare întrebare obligatorie.</p><span class="section-complete">✓ Complet</span></div><button class="table-button" type="button" data-none-target="istoric" aria-controls="medical-questions female-questions">Niciuna de mai jos</button><button class="section-toggle" type="button" aria-expanded="true" aria-controls="istoric-content">Restrânge</button></div>
+          <div class="section-heading section-heading-actions"><span class="number">02</span><div class="heading-text"><h2>Istoric medical</h2><p>Selectați un răspuns pentru fiecare întrebare obligatorie.</p><span class="section-complete">✓ Complet</span></div><button class="table-button" type="button" data-none-target="istoric" data-none-exclude="postmenopauza" aria-controls="medical-questions female-questions">Niciuna de mai jos</button><button class="section-toggle" type="button" aria-expanded="true" aria-controls="istoric-content">Restrânge</button></div>
           <div class="section-content" id="istoric-content">
           <div class="notice"><strong>Documentație medicală:</strong> prezentați documentația completă pe baza căreia a fost formulat diagnosticul de trimitere, de exemplu: ecografii și analize de laborator, examinări imagistice anterioare cu CD, bilet de ieșire din spital cu protocolul operator, buletin histopatologic sau scintigrafie osoasă. Aceste documente ajută la stabilirea diagnosticului și a posibilelor contraindicații.</div>
           
@@ -70,7 +70,6 @@
           <div id="female-section" hidden>
             <h3>Informații pentru paciente</h3>
             <div class="notice warning">Sarcina reprezintă o contraindicație pentru investigație, cu excepția cazurilor justificate.</div>
-            <div class="field menstruation-field"><div class="field-label"><label for="menstruatie">Data ultimei menstruații</label><span class="valid-mark">✓ Completat</span></div><input id="menstruatie" name="menstruatie" type="date"></div>
             <div id="female-questions"></div>
           </div>
           <div class="section-footer"><span class="status section-status" role="status" aria-live="polite"></span><button class="primary section-validate" type="button" aria-label="Validează istoricul medical">Complet</button></div>
@@ -100,15 +99,53 @@
           <section class="notice contrast-notice" id="contrast-info" aria-labelledby="contrast-info-title">
             <h3 id="contrast-info-title">Informații despre substanța de contrast iodată</h3>
             <div class="contrast-content">
-              <p>Refuzul administrării intravenoase a substanței de contrast iodate poate face imposibilă stabilirea diagnosticului sau poate conduce la un diagnostic incomplet.</p>
-              <h3>Reacții adverse generale</h3>
-              <p>Reacțiile adverse asociate substanțelor de contrast iodate sunt, de regulă, ușoare sau moderate și temporare. Reacțiile severe și cele fatale sunt foarte rare. Pot apărea senzație generală de căldură sau gust metalic temporar, disconfort ori durere abdominală, greață, vărsături sau diaree.</p>
-              <p>Rareori apar reacții alergice de tip anafilactic, cu simptome respiratorii sau cutanate, precum dificultăți de respirație, erupții, înroșire, urticarie, mâncărime și umflături. Acestea pot apărea imediat sau până la câteva zile după injectare. Manifestările severe, precum edemul laringian, bronhospasmul, edemul pulmonar și reacțiile cutanate severe, sunt foarte rare.</p>
-              <p>Reacțiile anafilactoide pot apărea indiferent de doză sau calea de administrare, iar simptomele ușoare pot fi primele semne ale unei reacții severe. Administrarea trebuie întreruptă imediat și, dacă este necesar, se instituie tratament specific. Pacienții tratați cu beta-blocante pot prezenta simptome atipice.</p>
-              <p>Foarte rar pot apărea reacții vagale cu tensiune arterială scăzută și bradicardie. Pot apărea dureri de cap, febră și episoade de hipertensiune arterială; rareori, febră foarte mare și frisoane. Parotidita, inflamația parotidei și a altor glande salivare până la 10 zile după examinare, este foarte rară.</p>
-              <h3>Reacții specifice administrării intravasculare</h3>
-              <p>Pot apărea durere distală, senzație de căldură, tuse, simptome respiratorii grave (inclusiv dificultăți de respirație, bronhospasm, laringospasm și edem pulmonar non-cardiogen), tireotoxicoză și reacții la locul injectării.</p>
-              <p>Comunicați personalului medical orice simptom apărut în timpul sau după administrare.</p>
+              <h3>1. Scopul administrării</h3>
+              <ul class="check-list">
+                <li>Substanța de contrast iodată se administrează intravenos pentru îmbunătățirea vizualizării organelor, vaselor de sânge și leziunilor, contribuind la obținerea unui diagnostic mai precis.</li>
+                <li>Administrarea permite evaluarea vascularizației, identificarea și caracterizarea unor leziuni tumorale, inflamatorii sau vasculare și aprecierea extensiei acestora.</li>
+                <li>Necesitatea administrării și cantitatea utilizată sunt stabilite de medicul radiolog, în funcție de indicația examinării și de particularitățile pacientului.</li>
+              </ul>
+              <h3>2. Modul de administrare</h3>
+              <ul class="check-list">
+                <li>Substanța de contrast este injectată într-o venă, de regulă la nivelul membrului superior, prin intermediul unei branule, cu ajutorul unui injector automat.</li>
+                <li>După administrare, substanța circulă prin sânge și este eliminată din organism în principal pe cale renală, prin urină.</li>
+              </ul>
+              <h3>3. Reacții adverse posibile</h3>
+              <ul class="check-list">
+                <li>Reacțiile adverse sunt, în general, rare, iar majoritatea sunt ușoare și tranzitorii.</li>
+                <li>Pot apărea senzație de căldură, gust metalic, greață, vărsături, cefalee, amețeli sau disconfort abdominal.</li>
+                <li>Rareori pot apărea reacții de hipersensibilitate, manifestate prin mâncărimi, erupții cutanate, urticarie sau umflarea feței și buzelor.</li>
+                <li>Foarte rar pot apărea reacții severe, precum dificultăți respiratorii, bronhospasm, scăderea importantă a tensiunii arteriale sau șoc anafilactic, care necesită intervenție medicală de urgență.</li>
+                <li>În cazul extravazării substanței de contrast în țesuturile din jurul venei pot apărea durere și umflare locală; rareori pot surveni leziuni tisulare mai importante.</li>
+                <li>La pacienții cu insuficiență renală severă sau insuficiență renală acută există un risc crescut de deteriorare a funcției renale după administrare.</li>
+                <li>La persoanele cu anumite afecțiuni tiroidiene, în special hipertiroidism, administrarea poate declanșa sau agrava tireotoxicoza.</li>
+                <li>Mai rar pot apărea reacții cutanate tardive, la câteva ore sau zile după administrare.</li>
+              </ul>
+              <h3>4. Situații medicale care trebuie comunicate înaintea examinării</h3>
+              <ul class="check-list">
+                <li>Afecțiuni renale, insuficiență renală, transplant renal sau efectuarea ședințelor de dializă.</li>
+                <li>Diabet zaharat și tratament cu metformin.</li>
+                <li>Reacții anterioare la substanțe de contrast iodate.</li>
+                <li>Antecedente de reacții alergice severe sau astm bronșic.</li>
+                <li>Afecțiuni tiroidiene, în special hipertiroidism sau boală Basedow-Graves.</li>
+                <li>Afecțiuni cardiace, în special insuficiență cardiacă.</li>
+                <li>Sarcină confirmată sau posibilitatea existenței unei sarcini.</li>
+                <li>Alte afecțiuni importante sau tratamente medicamentoase în curs.</li>
+              </ul>
+              <h3>5. Recomandări pentru pacient</h3>
+              <ul class="check-list">
+                <li>Anunțați personalului medical cu privire la orice simptom neobișnuit apărut în timpul injectării, în special durere sau umflare la locul administrării, mâncărimi, erupții cutanate, amețeli sau dificultăți respiratorii.</li>
+                <li>După examinare, se recomandă menținerea unei hidratări corespunzătoare, dacă nu există contraindicații medicale.</li>
+                <li>În cazul apariției unor manifestări neobișnuite după părăsirea unității medicale, trebuie să solicitați evaluare medicală. Dificultățile respiratorii sau alte manifestări severe impun solicitarea imediată a asistenței medicale de urgență.</li>
+              </ul>
+              <h3>6. Alte informații importante</h3>
+              <ul class="check-list">
+                <li>Examinarea CT utilizează radiații ionizante (raze X). Protocolul de examinare este adaptat pentru obținerea informațiilor diagnostice necesare cu respectarea principiului optimizării dozei.</li>
+                <li>În timpul sarcinii, examinarea CT se efectuează numai dacă este justificată medical, după evaluarea raportului dintre beneficiul diagnostic și riscurile potențiale.</li>
+                <li>Administrarea substanței de contrast iodate în timpul sarcinii necesită o indicație medicală justificată.</li>
+                <li>În timpul alăptării, întreruperea alăptării nu este necesară după administrarea intravenoasă a substanțelor de contrast iodate utilizate în practica medicală curentă.</li>
+                <li>Refuzul administrării substanței de contrast poate limita valoarea diagnostică a examinării sau poate face imposibilă caracterizarea anumitor afecțiuni. În funcție de indicație, medicul radiolog poate decide efectuarea examinării fără contrast.</li>
+              </ul>
             </div>
           </section>
           </div>

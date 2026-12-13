@@ -62,12 +62,11 @@
         </section>
 
         <section class="card" id="istoric">
-          <div class="section-heading section-heading-actions"><span class="number">02</span><div class="heading-text"><h2>Istoric medical</h2><p>Selectați un răspuns pentru fiecare întrebare obligatorie.</p><span class="section-complete">✓ Complet</span></div><button class="table-button" id="medical-none" data-none-target="istoric" type="button" aria-controls="medical-questions female-questions">Niciuna de mai jos</button><button class="section-toggle" type="button" aria-expanded="true" aria-controls="istoric-content">Restrânge</button></div>
+          <div class="section-heading section-heading-actions"><span class="number">02</span><div class="heading-text"><h2>Istoric medical</h2><p>Selectați un răspuns pentru fiecare întrebare obligatorie.</p><span class="section-complete">✓ Complet</span></div><button class="table-button" id="medical-none" data-none-target="istoric" data-none-exclude="postmenopauza" type="button" aria-controls="medical-questions female-questions">Niciuna de mai jos</button><button class="section-toggle" type="button" aria-expanded="true" aria-controls="istoric-content">Restrânge</button></div>
           <div class="section-content" id="istoric-content">
           <div id="medical-questions"></div>
           <div id="female-section" hidden>
             <h3>Informații pentru paciente</h3>
-            <div class="field menstruation-field"><div class="field-label"><label for="menstruatie">Data ultimei menstruații</label><span class="valid-mark">✓ Completat</span></div><input id="menstruatie" name="menstruatie" type="date"></div>
             <div id="female-questions"></div>
           </div>
           <div class="section-footer"><span class="status section-status" role="status" aria-live="polite"></span><button class="primary section-validate" type="button" aria-label="Validează istoricul medical">Complet</button></div>
@@ -92,30 +91,48 @@
           <section class="notice contrast-notice" id="contrast-info" aria-labelledby="contrast-info-title">
             <h3 id="contrast-info-title">Informații despre substanța de contrast</h3>
             <div class="contrast-content">
-              <p>Examinarea prin rezonanță magnetică (IRM) este o metodă de investigație imagistică ce utilizează câmpuri magnetice și unde de radiofrecvență pentru obținerea imaginilor structurilor interne ale organismului, fără utilizarea radiațiilor ionizante.</p>
-              <p>În anumite situații, pentru creșterea acurateței diagnostice și pentru caracterizarea mai bună a unor structuri anatomice sau leziuni, este necesară administrarea intravenoasă a unei substanțe de contrast pe bază de gadoliniu (agent de contrast extracelular).</p>
-              <p>Substanța de contrast este administrată prin injectare într-o venă, de regulă la nivelul membrului superior, prin intermediul unei branule. După administrare, aceasta se distribuie în spațiul extracelular și este eliminată din organism în principal pe cale renală, prin urină.</p>
-              <p>Administrarea substanței de contrast permite evidențierea vascularizației țesuturilor, identificarea și caracterizarea unor leziuni, diferențierea anumitor modificări patologice și evaluarea extensiei acestora, contribuind la stabilirea unui diagnostic mai precis.</p>
-              <p>Necesitatea administrării, tipul și cantitatea substanței de contrast sunt stabilite de medicul radiolog, în funcție de indicația examinării și de particularitățile pacientului.</p>
-              <h3>Riscuri și posibile reacții adverse</h3>
-              <p>Substanțele de contrast pe bază de gadoliniu sunt, în general, bine tolerate. Cu toate acestea, administrarea lor poate fi însoțită de reacții adverse, care pot varia de la manifestări ușoare până la reacții severe, foarte rare.</p>
-              <p>Reacții adverse ușoare și tranzitorii:</p>
-              <ul>
-                <li>senzație de căldură sau disconfort la locul injectării;</li>
-                <li>greață, uneori vărsături;</li>
-                <li>cefalee, amețeli;</li>
-                <li>senzație de gust neobișnuit;</li>
-                <li>reacții cutanate ușoare, precum prurit sau erupții trecătoare.</li>
+              <h3>1. Scopul administrării</h3>
+              <ul class="check-list">
+                <li>Substanța de contrast pe bază de gadoliniu se administrează intravenos pentru îmbunătățirea caracterizării țesuturilor și leziunilor și pentru creșterea acurateței diagnostice a examinării IRM.</li>
+                <li>Administrarea permite evaluarea vascularizației, identificarea și caracterizarea leziunilor tumorale, inflamatorii sau vasculare, diferențierea unor modificări patologice și aprecierea extensiei acestora.</li>
+                <li>Necesitatea administrării și cantitatea utilizată sunt stabilite de medicul radiolog, în funcție de indicația examinării și de particularitățile pacientului.</li>
               </ul>
-              <p>Reacții de hipersensibilitate:</p>
-              <p>Rareori pot apărea reacții de tip alergic, manifestate prin urticarie, prurit, înroșirea pielii, umflarea feței sau a buzelor și dificultăți respiratorii. În cazuri foarte rare, aceste reacții pot fi severe, cu scăderea tensiunii arteriale, afectarea respirației și reacție anafilactică, necesitând intervenție medicală de urgență.</p>
-              <p>Reacții la locul injectării:</p>
-              <p>În cazul în care substanța de contrast se extravazează în țesuturile din jurul venei, pot apărea durere, umflare și disconfort local. Rareori, extravazarea poate produce leziuni tisulare mai importante.</p>
-              <p>În cazul femeilor însărcinate, administrarea substanței de contrast pe bază de gadoliniu se evită, cu excepția situațiilor în care există o indicație medicală foarte bine justificată, iar beneficiul diagnostic estimat depășește riscurile potențiale.</p>
-              <p>În cazul femeilor care alăptează, întreruperea alăptării nu este necesară după administrarea agenților de contrast utilizați în mod curent.</p>
-              <p>Comunicați personalului medical orice simptom neobișnuit apărut în timpul injectării, în special durere sau umflare la locul administrării, senzație de mâncărime, erupții cutanate, dificultăți de respirație, amețeli sau stare de rău.</p>
-              <p>După administrare, puteți reveni, de regulă, la activitățile obișnuite, conform indicațiilor personalului medical.</p>
-              <p>În cazul apariției unor manifestări neobișnuite după părăsirea unității medicale, în special erupții cutanate, umflături sau dificultăți respiratorii, trebuie să solicitați evaluare medicală. În cazul dificultăților respiratorii sau al altor manifestări severe, este necesară solicitarea imediată a asistenței medicale de urgență.</p>
+              <h3>2. Modul de administrare</h3>
+              <ul class="check-list">
+                <li>Substanța de contrast este injectată într-o venă, de regulă la nivelul membrului superior, prin intermediul unei branule.</li>
+                <li>După administrare, aceasta se distribuie în spațiul extracelular și este eliminată din organism în principal pe cale renală, prin urină.</li>
+              </ul>
+              <h3>3. Reacții adverse posibile</h3>
+              <ul class="check-list">
+                <li>Substanțele de contrast pe bază de gadoliniu sunt, în general, bine tolerate, iar majoritatea reacțiilor adverse sunt ușoare și tranzitorii.</li>
+                <li>Pot apărea senzație de căldură, greață, cefalee, amețeli, gust neobișnuit sau disconfort la locul injectării.</li>
+                <li>Rareori pot apărea reacții de hipersensibilitate, manifestate prin mâncărimi, erupții cutanate, urticarie sau umflarea feței și buzelor.</li>
+                <li>Foarte rar pot apărea reacții severe, precum dificultăți respiratorii, bronhospasm, scăderea importantă a tensiunii arteriale sau șoc anafilactic, care necesită intervenție medicală de urgență.</li>
+                <li>În cazul extravazării substanței de contrast în țesuturile din jurul venei pot apărea durere și umflare locală; rareori pot surveni leziuni tisulare mai importante.</li>
+                <li>La pacienții cu insuficiență renală severă există un risc foarte rar de apariție a fibrozei sistemice nefrogene, o afecțiune gravă care determină fibrozarea pielii și a țesuturilor, cu posibilă afectare a organelor interne.</li>
+                <li>Cantități foarte mici de gadoliniu pot persista în anumite țesuturi după administrare. Până în prezent, nu au fost demonstrate consecințe clinice relevante ale acestei retenții la persoanele cu funcție renală normală, însă semnificația clinică pe termen lung nu este pe deplin cunoscută.</li>
+              </ul>
+              <h3>4. Situații medicale care trebuie comunicate înaintea examinării</h3>
+              <ul class="check-list">
+                <li>Afecțiuni renale, insuficiență renală, transplant renal sau efectuarea ședințelor de dializă.</li>
+                <li>Reacții anterioare la substanțe de contrast pe bază de gadoliniu.</li>
+                <li>Antecedente de reacții alergice severe sau anafilaxie.</li>
+                <li>Sarcină confirmată sau posibilitatea existenței unei sarcini.</li>
+                <li>Alăptare.</li>
+                <li>Alte afecțiuni importante sau tratamente medicamentoase în curs.</li>
+              </ul>
+              <h3>5. Recomandări pentru pacient</h3>
+              <ul class="check-list">
+                <li>Pacientul trebuie să comunice personalului medical orice simptom neobișnuit apărut în timpul injectării, în special durere sau umflare la locul administrării, mâncărimi, erupții cutanate, amețeli sau dificultăți respiratorii.</li>
+                <li>După examinare, pacientul poate reveni, de regulă, la activitățile obișnuite, conform indicațiilor personalului medical.</li>
+                <li>În cazul apariției unor manifestări neobișnuite după părăsirea unității medicale, pacientul trebuie să solicite evaluare medicală. Dificultățile respiratorii sau alte manifestări severe impun solicitarea imediată a asistenței medicale de urgență.</li>
+              </ul>
+              <h3>6. Alte informații importante</h3>
+              <ul class="check-list">
+                <li>În timpul sarcinii, administrarea substanței de contrast pe bază de gadoliniu se evită, cu excepția situațiilor în care există o indicație medicală foarte bine justificată, iar beneficiul diagnostic estimat depășește riscurile potențiale.</li>
+                <li>În cazul femeilor care alăptează, întreruperea alăptării nu este necesară după administrarea agenților de contrast utilizați intravenos în practica medicală curentă.</li>
+                <li>Refuzul administrării substanței de contrast poate limita valoarea diagnostică a examinării sau poate face imposibilă caracterizarea anumitor afecțiuni. În funcție de indicație, medicul radiolog poate decide efectuarea examinării fără contrast.</li>
+              </ul>
             </div>
           </section>
           </div>

@@ -1,10 +1,10 @@
 (() => {
     const femaleQuestions = [
-      ['postmenopauza','Sunteți în postmenopauză?','optional'],
-      ['sarcina','Sunteți gravidă sau aveți întârzieri ale ciclului menstrual?','optional'],
+      ['postmenopauza','Sunteți în postmenopauză?','menstruation'],
+      ['sarcina','Sunteți gravidă sau aveți întârzieri ale ciclului menstrual?'],
       ['hormonal','Primiți tratament contraceptiv sau alte tratamente hormonale?','optional'],
       ['fertilitate','Faceți vreun tratament pentru fertilitate?','optional'],
-      ['alaptare','Alăptați?','optional']
+      ['alaptare','Alăptați?']
     ];
     const detailField = (id, label, required = false, type = 'text') => `<div class="field"><div class="field-label"><label for="${id}">${label}${required ? ' <span class="req">*</span>' : ''}</label><span class="valid-mark">✓ Completat</span></div><input id="${id}" name="${id}" type="${type}" ${required ? 'required' : ''} disabled></div>`;
     function entryTable(id, headings, addLabel) {
@@ -18,10 +18,13 @@
         inner = entryTable(id,['Data intervenției','Tipul intervenției'],'Adaugă intervenție');
       } else if (detail === 'imaging') {
         inner = entryTable(id,['Tip investigație','Segment examinat','Data','În acest centru'],'Adaugă investigație');
+      } else if (detail === 'menstruation') {
+        inner = detailField('menstruatie','Data ultimei menstruații',false,'date');
       } else if (detail) {
         inner = detailField(id+'-detalii','Vă rugăm să specificați',detail === 'required');
       }
-      return `<div class="question" data-question><div class="question-top"><p class="question-title" id="${id}-label">${title}${required ? ' <span class="req">*</span>' : ''}</p><span class="valid-mark">✓ Răspuns</span></div><div class="choices" role="radiogroup" aria-labelledby="${id}-label"><label class="choice"><input type="radio" name="${id}" value="da" ${required ? 'required' : ''}> Da</label><label class="choice"><input type="radio" name="${id}" value="nu"> Nu</label></div>${inner ? `<div class="details" hidden>${inner}</div>` : ''}</div>`;
+      const showOn = detail === 'menstruation' ? 'nu' : 'da';
+      return `<div class="question" data-question><div class="question-top"><p class="question-title" id="${id}-label">${title}${required ? ' <span class="req">*</span>' : ''}</p><span class="valid-mark">✓ Răspuns</span></div><div class="choices" role="radiogroup" aria-labelledby="${id}-label"><label class="choice"><input type="radio" name="${id}" value="da" ${required ? 'required' : ''}> Da</label><label class="choice"><input type="radio" name="${id}" value="nu"> Nu</label></div>${inner ? `<div class="details" data-show-on="${showOn}" hidden>${inner}</div>` : ''}</div>`;
     }
     function prepareField(field) {
       const value = document.createElement('span');

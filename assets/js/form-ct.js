@@ -6,9 +6,9 @@
       ['operatii','Ați suferit intervenții chirurgicale?','operations'],
       ['colostoma','Aveți colostomă?'],
       ['sonda','Aveți sondă urinară?'],
-      ['chimioterapie','Ați făcut chimioterapie?', [['cand','Când a fost ultima dată?']]],
-      ['radioterapie','Ați făcut radioterapie?', [['cand','Când a fost ultima dată?']]],
-      ['imunoterapie','Ați făcut imunoterapie?', [['cand','Când a fost ultima dată?']]]
+      ['chimioterapie','Ați făcut chimioterapie?', [['cand','Când a fost ultima ședință?']]],
+      ['radioterapie','Ați făcut radioterapie?', [['cand','Când a fost ultima ședință?']]],
+      ['imunoterapie','Ați făcut imunoterapie?', [['cand','Când a fost ultima ședință?']]]
     ];
     const examination = [
       ['claustrofobie','Aveți claustrofobie?'],
@@ -19,7 +19,6 @@
     const contrast = [
       ['alergie-iod','Aveți alergie la iod?'],
       ['astm','Aveți astm sau atopii?'],
-      ['boli-renale','Suferiți de boli renale?'],
       ['metformin','Aveți diabet zaharat și urmați tratament cu Metformin (Siofor)?'],
       ['hipertiroidism','Suferiți de hipertiroidism?'],
       ['mielom','Suferiți de mielom multiplu?'],

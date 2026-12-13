@@ -50,6 +50,9 @@
     .contrast-content h3{margin-top:18px}
     .contrast-content ul{margin:6px 0 16px;padding-left:22px}
     .contrast-content li{margin:4px 0}
+    .contrast-content ul.check-list{list-style:none;padding-left:0}
+    .contrast-content .check-list li{position:relative;padding-left:1.4em}
+    .contrast-content .check-list li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
     .warning{background:#fff7e9;color:#664b24;border-left:4px solid #d59b3c}
     .warning strong{color:#68430e}
     .declaration{display:flex;align-items:flex-start;gap:12px;padding:16px;background:#effaff;border-radius:10px}
