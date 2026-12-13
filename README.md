@@ -7,7 +7,8 @@ Paginile pot fi deschise direct în browser, fără instalare sau server.
 - `index.html`, `rmn/index.html` și `ct/index.html`: conținutul paginilor.
 - `assets/css/common.css`: culori și reguli de bază comune.
 - `assets/css/form-components.css`: stiluri reutilizabile pentru câmpuri, întrebări și tabele.
-- `assets/css/index.css` și `assets/css/form-rmn.css`: stiluri specifice paginilor.
+- `assets/css/index.css`: stilurile listei de formulare.
+- `assets/css/form.css`: aspectul comun al formularelor și regulile de tipărire.
 - `assets/js/form-components.js`: funcții reutilizabile pentru întrebări, câmpuri de detalii și valori pentru tipărire.
 - `assets/js/form-behavior.js`: comportamentul comun pentru validare, progres, semnătură și tipărire.
 - `assets/js/form-rmn.js` și `assets/js/form-ct.js`: întrebările specifice fiecărui formular.

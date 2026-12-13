@@ -12,14 +12,19 @@
       ['boli','Suferiți sau ați suferit de afecțiuni renale, insuficiență renală, transplant renal, boli hepatice, hipertensiune arterială, comițialitate sau boli ale sângelui?','required']
     ];
     const devices = [
-      ['intracranian','Clipuri / cipuri intracraniene'],['pacemaker','Pacemaker cardiac'],['defibrilator','Defibrilator cardioverter'],
-      ['electronic','Dispozitive pentru implanturi electronice'],['magnetic','Dispozitive cu activare magnetică'],['neurostimulator','Neurostimulatori'],
-      ['electrozi','Electrozi sau cabluri'],['osteosinteza','Materiale de osteosinteză (tije, șuruburi, plăci etc.)'],['cohlear','Implanturi cohleare'],
-      ['pompe','Pompe de insulină sau de medicamente'],['proteze','Proteze (șold, genunchi, membre, ochi)'],['valve','Proteze valvulare cardiace'],
-      ['stent','Stenturi metalice, filtre venoase, antene'],['sunt','Șunt spinal sau intraventricular'],['cateter','Cateter metalic'],
-      ['radioactiv','Implanturi radioactive'],['plasturi','Plasturi medicalizați (nicotină, nitroglicerină etc.)'],['diu','Dispozitiv intrauterin sau pesar'],
-      ['dentare','Proteze dentare'],['tatuaje','Tatuaje sau machiaj permanent'],['piercing','Body piercing'],['auditiv','Aparat auditiv'],
-      ['alte-implanturi','Alte implanturi (mamare, peniene etc.)'],['respirator','Probleme respiratorii sau motorii'],['claustrofobie','Claustrofobie']
+      ['intracranian','Aveți clipuri sau cipuri intracraniene?','implant-details'],
+      ['cardiace','Aveți pacemaker, defibrilator cardioverter sau proteză valvulară cardiacă?','implant-details'],
+      ['electronice','Aveți implanturi ori dispozitive electronice sau auditive (de exemplu, dispozitive cu activare magnetică, neurostimulatori, implanturi cohleare, aparate auditive, pompe de insulină sau medicamente, electrozi ori cabluri)?','implant-details'],
+      ['ortopedice','Aveți materiale de osteosinteză sau proteze ortopedice, de membre, oculare ori dentare?','implant-details'],
+      ['vasculare','Aveți stenturi, filtre venoase, antene, șunturi spinale sau intraventriculare ori catetere metalice?','implant-details'],
+      ['radioactive','Aveți implanturi radioactive?','implant-details'],
+      ['plasturi','Purtați plasturi medicalizați (de exemplu, cu nicotină sau nitroglicerină)?','patch-details'],
+      ['diu','Aveți dispozitiv intrauterin sau pesar?','implant-details'],
+      ['tatuaje','Aveți tatuaje sau machiaj permanent?','skin-details'],
+      ['piercing','Aveți piercing?','skin-details'],
+      ['alte-implanturi','Aveți alte implanturi (de exemplu, mamare sau peniene)?','implant-details'],
+      ['respirator','Aveți probleme respiratorii sau motorii?','symptom-details'],
+      ['claustrofobie','Suferiți de claustrofobie?','claustrophobia-details']
     ];
     const consent = [
       ['acord-investigatie','Sunteți de acord cu efectuarea investigației?',true],
@@ -28,7 +33,7 @@
     ];
     document.getElementById('medical-questions').innerHTML = medical.map(item => question(item)).join('');
     document.getElementById('female-questions').innerHTML = femaleQuestions.map(item => question(item, false)).join('');
-    document.getElementById('device-questions').innerHTML = devices.map(([id,title]) => question([id,title,'optional'])).join('');
+    document.getElementById('device-questions').innerHTML = devices.map(([id,title,detail]) => question([id,title,detail])).join('');
     document.getElementById('additional-question').innerHTML = question(['alte-informatii','Există alte informații pe care trebuie să ni le aduceți la cunoștință?','required']);
     document.getElementById('consent-questions').innerHTML = consent.map(([id,title,required]) => question([id,title,null],required)).join('');
     window.initFormBehavior();

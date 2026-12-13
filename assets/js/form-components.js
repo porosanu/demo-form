@@ -20,6 +20,16 @@
         inner = entryTable(id,['Tip investigație','Segment examinat','Data','În acest centru'],'Adaugă investigație');
       } else if (detail === 'menstruation') {
         inner = detailField('menstruatie','Data ultimei menstruații',false,'date');
+      } else if (detail === 'implant-details') {
+        inner = detailField(id+'-detalii','Precizați tipul, localizarea, numărul și, dacă este cunoscut, modelul dispozitivului sau implantului.');
+      } else if (detail === 'patch-details') {
+        inner = detailField(id+'-detalii','Precizați tipul și localizarea plasturelui și dacă îl veți purta în timpul examinării.');
+      } else if (detail === 'skin-details') {
+        inner = detailField(id+'-detalii','Precizați localizarea și numărul acestora, în special în zona examinată.');
+      } else if (detail === 'symptom-details') {
+        inner = detailField(id+'-detalii','Descrieți problemele respiratorii sau motorii și simptomele care pot apărea în timpul examinării.');
+      } else if (detail === 'claustrophobia-details') {
+        inner = detailField(id+'-detalii','Descrieți reacțiile resimțite în spații închise sau la examinări IRM anterioare.');
       } else if (detail) {
         inner = detailField(id+'-detalii','Vă rugăm să specificați',detail === 'required');
       }
