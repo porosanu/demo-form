@@ -181,7 +181,7 @@
       const ageValue = age === '' ? NaN : Number(age);
       const knownSex = sex === 'M' || sex === 'F';
       const knownAge = Number.isFinite(ageValue) && ageValue >= 0;
-      const showFemale = !knownSex || !knownAge || (sex === 'F' && ageValue <= 50);
+      const showFemale = !knownSex || !knownAge || (sex === 'F' && (femaleSection && femaleSection.hasAttribute('data-all-ages') || ageValue <= 50));
       if (femaleSection) femaleSection.hidden = !showFemale;
       if (femaleSection) {
         const menopauseAnswer = femaleSection.querySelector('input[name="postmenopauza"]:checked');

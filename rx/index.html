@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chestionar și acord pentru radiografie</title>
+  <link rel="stylesheet" href="../assets/css/common.css">
+  <link rel="stylesheet" href="../assets/css/form-components.css">
+  <link rel="stylesheet" href="../assets/css/form.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="back-link" href="../" aria-label="Înapoi la lista formularelor">← Înapoi</a>
+    <img class="masthead-logo" src="../logo.png" alt="Logo imagistică medicală">
+  </header>
+  <div class="hero">
+    <h1>Chestionar și acord RX</h1>
+    <p>Vă rugăm să completați cu atenție informațiile de mai jos înainte de examinare. Dacă nu cunoașteți un răspuns, cereți ajutor personalului medical.</p>
+  </div>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Progresul și cuprinsul formularului">
+      <div class="progress-card">
+        <div class="progress-top"><span>Progres</span><span id="progress-value">0%</span></div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+        <div class="small" id="progress-text">Câmpuri obligatorii completate</div>
+      </div>
+      <nav class="nav-card" aria-label="Secțiunile formularului">
+        <div class="nav-title">Cuprins</div>
+        <a href="#date">01 &nbsp; Date pacient</a><a href="#informatii">02 &nbsp; Informații despre radiografie</a><a href="#acord">03 &nbsp; Acord și semnătură</a>
+      </nav>
+    </aside>
+    <main>
+      <form id="form" novalidate>
+        <section class="card" id="date">
+          <div class="section-heading section-heading-actions"><span class="number">01</span><div class="heading-text"><h2>Datele pacientului</h2><p>Informații despre dumneavoastră și examinare.</p><span class="section-complete">✓ Complet</span></div><button class="section-toggle" type="button" aria-expanded="true" aria-controls="date-content">Restrânge</button></div>
+          <div class="section-content" id="date-content">
+          <div class="grid" id="his-fields">
+            <div class="field"><div class="field-label"><label for="nume">Nume</label><span class="valid-mark">✓ Completat</span></div><input id="nume" name="nume" type="text" placeholder="Indisponibil" disabled></div>
+            <div class="field"><div class="field-label"><label for="prenume">Prenume</label><span class="valid-mark">✓ Completat</span></div><input id="prenume" name="prenume" type="text" placeholder="Indisponibil" disabled></div>
+            <div class="field"><div class="field-label"><label for="nastere">Data nașterii</label><span class="valid-mark">✓ Completat</span></div><input id="nastere" name="nastere" type="date" disabled></div>
+            <div class="field"><div class="field-label"><label for="sex">Sex</label><span class="valid-mark">✓ Completat</span></div><select id="sex" name="sex"><option value="">Indisponibil</option><option value="M">Masculin</option><option value="F">Feminin</option></select></div>
+            <div class="field"><div class="field-label"><label for="cnp">CNP</label><span class="valid-mark">✓ Completat</span></div><input id="cnp" name="cnp" type="text" pattern="[0-9]{13}" maxlength="13" placeholder="Indisponibil" disabled></div>
+            <div class="field"><div class="field-label"><label for="varsta">Vârstă</label><span class="valid-mark">✓ Completat</span></div><input id="varsta" name="varsta" type="number" min="0" max="130" placeholder="Indisponibil" disabled></div>
+            <div class="field"><div class="field-label"><label for="telefon">Telefon</label><span class="valid-mark">✓ Completat</span></div><input id="telefon" name="telefon" type="tel" placeholder="Indisponibil" disabled></div>
+            <div class="field"><div class="field-label"><label for="email">E-mail</label><span class="valid-mark">✓ Completat</span></div><input id="email" name="email" type="email" placeholder="Indisponibil" disabled></div>
+            <div class="field full"><div class="field-label"><label for="adresa">Adresă</label><span class="valid-mark">✓ Completat</span></div><input id="adresa" name="adresa" type="text" placeholder="Indisponibil" disabled></div>
+            <div class="field full"><div class="field-label"><span id="investigatie-label">Examinări RX programate</span></div><ul id="investigatie" class="his-examinations" aria-labelledby="investigatie-label"></ul></div>
+            <div class="field full"><div class="field-label"><label for="medic">Medic trimițător</label><span class="valid-mark">✓ Completat</span></div><input id="medic" name="medic" type="text" placeholder="Indisponibil" disabled></div>
+          </div>
+          <p class="status" id="his-status" role="status" aria-live="polite"></p>
+          <h3>Date completate de pacient</h3>
+          <div class="notice"><strong>Bine de știut:</strong> câmpurile marcate cu <span class="req">*</span> sunt obligatorii. O bifă verde apare după completarea validă.</div>
+          <div class="grid">
+            <div class="field"><div class="field-label"><label for="inaltime">Înălțime (cm)</label><span class="valid-mark">✓ Completat</span></div><input id="inaltime" name="inaltime" type="number" min="1" max="300" inputmode="decimal" step="any"></div>
+            <div class="field"><div class="field-label"><label for="greutate">Greutate (kg)</label><span class="valid-mark">✓ Completat</span></div><input id="greutate" name="greutate" type="number" min="1" max="500" inputmode="decimal" step="any"></div>
+            <div class="field"><div class="field-label"><label for="data">Data completării <span class="req">*</span></label><span class="valid-mark">✓ Completat</span></div><input id="data" name="data" type="date" required></div>
+            <div class="field full"><div class="field-label"><label for="motive">Motivele examinării / simptome principale</label><span class="valid-mark">✓ Completat</span></div><textarea id="motive" name="motive"></textarea></div>
+          </div>
+          <div class="section-footer"><span class="status section-status" role="status" aria-live="polite"></span><button class="primary section-validate" type="button" aria-label="Validează datele pacientului">Complet</button></div>
+          </div>
+        </section>
+
+        <section class="card" id="informatii">
+          <div class="section-heading section-heading-actions"><span class="number">02</span><div class="heading-text"><h2>Informații despre radiografie</h2><p>Citiți informațiile și răspundeți la întrebările aplicabile.</p><span class="section-complete">✓ Complet</span></div><button class="section-toggle" type="button" aria-expanded="true" aria-controls="informatii-content">Restrânge</button></div>
+          <div class="section-content" id="informatii-content">
+          <div class="notice">
+            <h3>Scopul și riscurile examinării</h3>
+            <p>Radiografia utilizează raze X, un tip de radiații ionizante, pentru stabilirea sau monitorizarea diagnosticului medical. Expunerea la radiații poate afecta celulele și ADN-ul. Personalul medical vă poate explica beneficiile, riscurile și consecințele investigației.</p>
+          </div>
+          <div id="female-section" data-all-ages hidden>
+            <h3>Informații pentru paciente</h3>
+            <div class="notice warning"><strong>Important:</strong> Dacă sunteți gravidă sau este posibil să fiți gravidă, anunțați personalul medical înaintea radiografiei. Expunerea poate afecta dezvoltarea fătului; investigația în timpul sarcinii se efectuează numai dacă este justificată medical, după evaluarea beneficiilor și riscurilor.</div>
+            <div id="female-questions"></div>
+          </div>
+          <div class="section-footer"><span class="status section-status" role="status" aria-live="polite"></span><button class="primary section-validate" type="button" aria-label="Validează informațiile despre radiografie">Complet</button></div>
+          </div>
+        </section>
+
+        <section class="card" id="acord">
+          <div class="section-heading section-heading-actions"><span class="number">03</span><div class="heading-text"><h2>Acord și semnătură</h2><p>Citiți cu atenție și selectați opțiunea care reflectă decizia dumneavoastră.</p><span class="section-complete">✓ Complet</span></div></div>
+          <div class="section-content" id="acord-content">
+          <div id="consent-questions"></div>
+          <h3>Persoana care completează</h3>
+          <div class="grid">
+            <div class="field full"><div class="field-label"><label for="semnatar">Numele și prenumele <span class="req">*</span></label><span class="valid-mark">✓ Completat</span></div><input id="semnatar" name="semnatar" type="text" required></div>
+            <div class="field full"><div class="field-label"><label for="calitate">Calitatea <span class="req">*</span></label><span class="valid-mark">✓ Completat</span></div><select id="calitate" name="calitate" required><option value="">Selectați</option><option value="pacient">Pacient</option><option value="reprezentant">Reprezentant legal</option><option value="apartinator">Aparținător</option></select></div>
+            <div class="field full" id="reprezentat-wrap" hidden><div class="field-label"><label for="reprezentat">Numele pacientului reprezentat <span class="req">*</span></label><span class="valid-mark">✓ Completat</span></div><input id="reprezentat" name="reprezentat" type="text" disabled></div>
+          </div>
+          <div class="signature-block">
+          <h3>Declarație <span class="req">*</span></h3>
+          <label class="declaration"><input type="checkbox" name="declaratie" required><span>Declar că informațiile de mai sus sunt corecte și complete. Am citit formularul, mi-au fost explicate și am înțeles scopul, riscurile și consecințele radiografiei, am avut posibilitatea să pun întrebări și îmi mențin decizia exprimată mai sus. <span class="valid-mark">✓ Confirmat</span></span></label>
+          <h3>Semnătură <span class="req">*</span></h3>
+          <div class="signature-wrap" id="signature-wrap">
+            <div class="field-label"><span class="hint" id="signature-help">Semnați cu degetul sau cu un stylus în chenarul de mai jos.</span><span class="valid-mark">✓ Semnat</span></div>
+            <div class="signature-pad"><canvas id="signature" width="1000" height="250" aria-label="Zona de semnătură" aria-describedby="signature-help"></canvas><span class="signature-placeholder" aria-hidden="true">Semnați aici</span></div>
+            <div class="signature-actions"><span class="small">Semnătura persoanei care a completat formularul</span><button class="text-button" type="button" id="clear-signature">Șterge semnătura</button></div>
+          </div>
+          </div>
+          </div>
+        </section>
+        <div class="actions"><button class="primary" type="submit">Verifică și tipărește formularul</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
+        <p class="footer-note">Datele rămân în această pagină și nu sunt trimise automat. Tipăriți sau salvați ca PDF pentru a păstra formularul; închiderea ori reîncărcarea paginii șterge datele nesalvate.</p>
+      </form>
+    </main>
+  </div>
+  <script id="pacient-data" type="application/json">
+  {
+    "nume": "Ionescu",
+    "prenume": "Elena",
+    "nastere": "1991-03-22",
+    "sex": "F",
+    "cnp": "2910322123456",
+    "telefon": "0733 654 321",
+    "email": "elena.ionescu@example.com",
+    "adresa": "Str. Lalelelor nr. 8, Cluj-Napoca",
+    "medic": "Dr. Victor Popa",
+    "examinari": ["Radiografie toracică"]
+  }
+  </script>
+  <script src="../assets/js/form-components.js"></script>
+  <script src="../assets/js/form-behavior.js"></script>
+  <script src="../assets/js/form-rx.js"></script>
+</body>
+</html>
