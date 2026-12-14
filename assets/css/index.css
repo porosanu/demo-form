@@ -10,3 +10,5 @@
     a:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:14px}
     a span{display:block}
     a span+span{margin-top:4px;color:var(--muted);font-size:.9rem;font-weight:400}
+    footer{margin-top:24px;text-align:center}
+    footer a{display:inline-block;padding:8px 12px;font-size:.9rem;font-weight:500}
